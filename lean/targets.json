@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-230538-320F-ElderLafreniereMaxMinusMin49",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $m,n$ be positive integers and let $P=[m]\\times[n]$. For an interval-closed set $I$ of $P$, put $M(I)=|\\operatorname{Max}(I)|-|\\operatorname{Min}(I)|$. Is $M$ $0$-mesic under rowmotion on $\\operatorname{IC}(P)$ for every such $m,n$? Equivalently, does every rowmotion orbit $O$ of interval-closed sets satisfy $$\\sum_{I\\in O} M(I)=0\\,?$$",
+          "title": "Max-minus-min homomesy under rowmotion on interval-closed sets of two-chain products (Elder–Lafrenière–McNicholas–Striker–Welch, Conjecture 4.9)",
+          "value": "The conjecture asks for a uniform cancellation of the excess of maximal over minimal elements on each rowmotion orbit of interval-closed sets of any finite rectangle. This extends the homomesy in Theorem 4.7 from $[2]\\times[n]$ to arbitrary positive dimensions."
+        },
+        "zh": {
+          "statement": "设 $m,n$ 为正整数，$P=[m]\\times[n]$。对于 $P$ 的区间闭集 $I$，令 $M(I)=|\\operatorname{Max}(I)|-|\\operatorname{Min}(I)|$。对所有这样的 $m,n$，$M$ 在 $\\operatorname{IC}(P)$ 的行运动下是否具有平均值为 $0$ 的同均性？等价地，任意区间闭集的行运动轨道 $O$ 是否都满足 $$\\sum_{I\\in O} M(I)=0\\,?$$",
+          "title": "双链乘积的区间闭集在行运动下的极大元数减极小元数同均性（Elder–Lafrenière–McNicholas–Striker–Welch 猜想 4.9）",
+          "value": "该猜想要求在任意有限双链矩形的区间闭集的每一个行运动轨道内，极大元数与极小元数之差的总和均为零，将定理 4.7 中 $[2]\\times[n]$ 的同均性推广到任意正整数维数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jennifer Elder",
+          "Nadia Lafrenière",
+          "Erin McNicholas",
+          "Jessica Striker",
+          "Amanda Welch"
+        ],
+        "locator": "arXiv:2307.08520v2, §4.2, Conjecture 4.9, p. 28. The same conjecture is announced in §1, p. 2, and §4.2, p. 25.",
+        "path": "README.md",
+        "prior_credit": "Elder, Lafrenière, McNicholas, Striker and Welch pose Conjecture 4.9, prove the two-row case in Theorem 4.7 and report finite tests for m+n ≤ 12. Remark 4.10 gives counterexamples to the extension to products of more than two chains. TrureTuring's registered RectangleRowmotionHomomesy.result at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 proves the full two-chain conjecture.",
+        "revision": "df312f42385223bbd446025a6cbd2525e56fac86",
+        "sha256": "8d77108f9dbf7a354607fd31c012ab200dcf587af3fea0dcb0fcc9e7d09e1131"
+      },
+      "state": "preparing",
+      "target_digest": "7d31ee20cbe5f5a25fd67be60798e54f993961f9cac8fb9b4ed510da997f25da"
+    }
+  }
 }
