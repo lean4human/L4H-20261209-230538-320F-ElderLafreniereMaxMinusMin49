@@ -1,0 +1,115 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $m,n$ be positive integers and let $P=[m]\\times[n]$.",
+      "id": "rectangle",
+      "lean_fragment": "∀ (m n N : ℕ), 0 < m → 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subset $I$ is interval-closed if $x,z\\in I$ and $x\\le y\\le z$ imply $y\\in I$. The family of all such sets, including the empty set, is denoted by $\\operatorname{IC}(P)$.",
+      "id": "interval-closed",
+      "lean_fragment": "∀ (I : Set (ElderLafreniere49.Point m n)), I.OrdConnected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The toggle at $x$ reverses membership of $x$ when the resulting set is interval-closed, and otherwise fixes the set.",
+      "id": "point-toggle",
+      "lean_fragment": "exact if (S ∆ {x}).OrdConnected then S ∆ {x} else S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Rowmotion applies each toggle once in the reverse order of any linear extension of $P$.",
+      "id": "reverse-extension",
+      "lean_fragment": "∀ x y : P, x < y → (e.symm y).val < (e.symm x).val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The orbit of an interval-closed set consists of all distinct sets reached by iterating rowmotion, including the initial set.",
+      "id": "orbit",
+      "lean_fragment": "exact Finset.univ.filter (fun S => ∃ k : ℕ, (fun T => ElderLafreniere49.trace e T N)^[k] I = S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an interval-closed set $I$ of $P$, put $M(I)=|\\operatorname{Max}(I)|-|\\operatorname{Min}(I)|$.",
+      "id": "statistic",
+      "lean_fragment": "exact ((Finset.univ.filter (fun a => Maximal (· ∈ I) a)).card : ℤ) -\n    ((Finset.univ.filter (fun u => Minimal (· ∈ I) u)).card : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $M$ $0$-mesic under rowmotion on $\\operatorname{IC}(P)$ for every such $m,n$? Equivalently, does every rowmotion orbit $O$ of interval-closed sets satisfy $$\\sum_{I\\in O} M(I)=0\\,?$$",
+      "id": "zero-mesic",
+      "lean_fragment": "∑ S ∈ ElderLafreniere49.literalOrbit e I, ElderLafreniere49.maxMinusMin S = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-df312f42385223bbd446025a6cbd2525e56fac86",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the zero sum of the signed extremal-count statistic over each full orbit, using the successive interval-closed-set toggles of a complete reverse linear extension. The finite nonempty orbit gives the equivalent average-zero formulation.",
+      "credit": "Jennifer Elder, Nadia Lafrenière, Erin McNicholas, Jessica Striker and Amanda Welch posed Conjecture 4.9 and proved its two-row case in Theorem 4.7 of arXiv:2307.08520v2. TrureTuring registers the full Lean proof as RectangleRowmotionHomomesy.result at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "The two-row theorem raises the question of whether the excess of maximal over minimal elements always averages to zero along rowmotion orbits of interval-closed sets of a finite rectangle.",
+      "statement": "Let $m,n$ be positive integers and let $P=[m]\\times[n]$. For an interval-closed set $I$ of $P$, put $M(I)=|\\operatorname{Max}(I)|-|\\operatorname{Min}(I)|$. Is $M$ $0$-mesic under rowmotion on $\\operatorname{IC}(P)$ for every such $m,n$? Equivalently, does every rowmotion orbit $O$ of interval-closed sets satisfy $$\\sum_{I\\in O} M(I)=0\\,?$$",
+      "title": "Max-minus-min homomesy under rowmotion on interval-closed sets of two-chain products (Elder–Lafrenière–McNicholas–Striker–Welch, Conjecture 4.9)"
+    },
+    "zh": {
+      "contribution": "Lean 目标用逆序线性扩张依次执行区间闭集上的翻转，对每条完整轨道的不同状态求极大元数减极小元数的整数总和。轨道有限且含初始状态，故总和为零等价于平均值为零。",
+      "credit": "Jennifer Elder、Nadia Lafrenière、Erin McNicholas、Jessica Striker 和 Amanda Welch 在 arXiv:2307.08520v2 提出猜想 4.9，并在定理 4.7 证明两行特例。完整的 Lean 证明登记在 TrureTuring 提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 的 RectangleRowmotionHomomesy.result。",
+      "motivation": "论文先证明两行矩形上的同均性，继而问任意有限双链乘积上，区间闭集的极大元数减极小元数是否在每条行运动轨道上的平均值均为零。",
+      "statement": "设 $m,n$ 为正整数，$P=[m]\\times[n]$。对于 $P$ 的区间闭集 $I$，令 $M(I)=|\\operatorname{Max}(I)|-|\\operatorname{Min}(I)|$。对所有这样的 $m,n$，$M$ 在 $\\operatorname{IC}(P)$ 的行运动下是否具有平均值为 $0$ 的同均性？等价地，任意区间闭集的行运动轨道 $O$ 是否都满足 $$\\sum_{I\\in O} M(I)=0\\,?$$",
+      "title": "双链乘积的区间闭集在行运动下的极大元数减极小元数同均性（Elder–Lafrenière–McNicholas–Striker–Welch 猜想 4.9）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-230538-320F-ElderLafreniereMaxMinusMin49",
+  "review_scope": {
+    "boundary_cases": "The target includes chains of length one and the empty and full interval-closed subsets. The zeroth iterate is included and fixed points contribute exactly one state.",
+    "correspondence": {
+      "conclusion": "For each such initial subset the integer excess of maximal over minimal elements sums to zero over the set of distinct rowmotion states reached by full iterates.",
+      "correspondence": "Successor indexing identifies Fin m × Fin n with the paper’s rectangle. The completed trace is its rowmotion, the reachable finset is the orbit, and multiplication by the positive orbit size identifies the paper’s zero average with the target’s integer zero sum.",
+      "definitions": "Sections 2.1 and 2.2 and Definitions 2.3, 2.6, 2.9 and 2.24 provide the componentwise order, interval-closed subsets, induced-order extrema, conditional point toggles, reverse-extension rowmotion and finite orbit averages.",
+      "hypotheses": "The dimensions m and n are independently positive. The finite equivalence lists every point in a legal reverse extension, and the initial subset satisfies the order-interval condition.",
+      "reviewer": "site-review-lae4o3TL0FMSgqECjH44YXbBNzVXvXscbFAMjrfdyzw",
+      "scope": "Conjecture 4.9 concerns all positive two-chain products. Theorem 4.7 proves the two-row case, the numerical tests cover m+n ≤ 12, and Remark 4.10 addresses the broader all-products question with counterexamples.",
+      "source_statement": "Elder, Lafrenière, McNicholas, Striker and Welch, arXiv:2307.08520v2, Section 4.2, Conjecture 4.9, page 28, asks for zero-mesity of the maximal-minus-minimal element count under rowmotion on interval-closed sets of every two-chain product."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the rowmotion trace, orbit and statistic explicitly. The separate proof candidate cites the registered TrureTuring result at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "domains": "The poset is a product of two finite chains in the coordinatewise order. Rowmotion acts on all order-convex subsets, and the statistic is integer-valued.",
+    "nonvacuity": "Descending lexicographic order gives a legal enumeration for every positive rectangle. Each rectangle has an interval-closed empty set and each orbit contains its starting state.",
+    "preparer": "site-publication-df312f42385223bbd446025a6cbd2525e56fac86",
+    "reviewer": "site-review-lae4o3TL0FMSgqECjH44YXbBNzVXvXscbFAMjrfdyzw",
+    "source_sha256": "8d77108f9dbf7a354607fd31c012ab200dcf587af3fea0dcb0fcc9e7d09e1131",
+    "target_digest": "7d31ee20cbe5f5a25fd67be60798e54f993961f9cac8fb9b4ed510da997f25da"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jennifer Elder",
+      "Nadia Lafrenière",
+      "Erin McNicholas",
+      "Jessica Striker",
+      "Amanda Welch"
+    ],
+    "locator": "arXiv:2307.08520v2, §4.2, Conjecture 4.9, p. 28. The same conjecture is announced in §1, p. 2, and §4.2, p. 25.",
+    "path": "README.md",
+    "prior_credit": "Elder, Lafrenière, McNicholas, Striker and Welch pose Conjecture 4.9, prove the two-row case in Theorem 4.7 and report finite tests for m+n ≤ 12. Remark 4.10 gives counterexamples to the extension to products of more than two chains. TrureTuring's registered RectangleRowmotionHomomesy.result at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 proves the full two-chain conjecture.",
+    "revision": "df312f42385223bbd446025a6cbd2525e56fac86",
+    "sha256": "8d77108f9dbf7a354607fd31c012ab200dcf587af3fea0dcb0fcc9e7d09e1131"
+  },
+  "source_digest": "8d77108f9dbf7a354607fd31c012ab200dcf587af3fea0dcb0fcc9e7d09e1131",
+  "sources": {
+    "README.md": {
+      "sha256": "8d77108f9dbf7a354607fd31c012ab200dcf587af3fea0dcb0fcc9e7d09e1131"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators symmDiff\n\nabbrev ElderLafreniere49.Point (m n : ℕ) := Fin m × Fin n\n\n/-- A complete enumeration with strictly larger points visited first. -/\ndef ElderLafreniere49.ReverseExtension {P : Type*} [PartialOrder P] {N : ℕ}\n    (e : Fin N ≃ P) : Prop :=\n  ∀ x y : P, x < y → (e.symm y).val < (e.symm x).val\n\n/-- Toggle membership when the resulting set is interval-closed. -/\nnoncomputable def ElderLafreniere49.toggle {P : Type*} [PartialOrder P]\n    (x : P) (S : Set P) : Set P := by\n  classical\n  exact if (S ∆ {x}).OrdConnected then S ∆ {x} else S\n\n/-- The first N steps apply each toggle once. The state then stays fixed. -/\nnoncomputable def ElderLafreniere49.trace {P : Type*} [PartialOrder P] {N : ℕ}\n    (e : Fin N ≃ P) (I : Set P) : ℕ → Set P\n  | 0 => I\n  | k + 1 =>\n    if h : k < N then\n      ElderLafreniere49.toggle (e ⟨k, h⟩) (ElderLafreniere49.trace e I k)\n    else ElderLafreniere49.trace e I k\n\n/-- The distinct sets reached by iterating the complete rowmotion step. -/\nnoncomputable def ElderLafreniere49.literalOrbit {m n N : ℕ}\n    (e : Fin N ≃ ElderLafreniere49.Point m n) (I : Set (ElderLafreniere49.Point m n)) :\n    Finset (Set (ElderLafreniere49.Point m n)) := by\n  classical\n  exact Finset.univ.filter (fun S => ∃ k : ℕ, (fun T => ElderLafreniere49.trace e T N)^[k] I = S)\n\n/-- The integer difference between the number of maximal and minimal members. -/\nnoncomputable def ElderLafreniere49.maxMinusMin {m n : ℕ}\n    (I : Set (ElderLafreniere49.Point m n)) : ℤ := by\n  classical\n  exact ((Finset.univ.filter (fun a => Maximal (· ∈ I) a)).card : ℤ) -\n    ((Finset.univ.filter (fun u => Minimal (· ∈ I) u)).card : ℤ)\n\n/-- Conjecture 4.9 of Elder, Lafrenière, McNicholas, Striker and Welch. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m n N : ℕ), 0 < m → 0 < n →\n    ∀ (e : Fin N ≃ ElderLafreniere49.Point m n), ElderLafreniere49.ReverseExtension e →\n      ∀ (I : Set (ElderLafreniere49.Point m n)), I.OrdConnected →\n        ∑ S ∈ ElderLafreniere49.literalOrbit e I, ElderLafreniere49.maxMinusMin S = 0\n",
+    "state": "preparing",
+    "target_digest": "7d31ee20cbe5f5a25fd67be60798e54f993961f9cac8fb9b4ed510da997f25da"
+  },
+  "target_id": "proposition"
+}
