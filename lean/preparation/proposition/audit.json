@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Either chain may have length one, including the one-point rectangle. The dimensions may be unequal, and the source places no upper bound on either one.",
+      "clause": "rectangle",
+      "conclusion": "The zero-sum assertion is made separately for each allowed rectangle, with the remaining binders specifying the rowmotion orbit.",
+      "definitions": "The paper numbers each chain from 1. The map taking each Fin value to its successor is an order isomorphism, coordinate by coordinate, from Point to the paper’s rectangle.",
+      "dependencies": "Mathlib provides Fin and the coordinatewise partial order on products. ElderLafreniere49.Point is defined directly as Fin m × Fin n.",
+      "hypotheses": "The hypotheses 0 < m and 0 < n encode positivity. An equivalence from Fin N then forces N to equal the cardinality of the rectangle.",
+      "nonvacuity": "For every pair of positive dimensions, descending lexicographic order lists every point once and visits a strictly larger comparable point earlier.",
+      "quantifiers": "Both chain lengths range independently over the positive integers. Lean also quantifies over the size of a complete enumeration.",
+      "scope_and_credit": "Elder, Lafrenière, McNicholas, Striker and Welch specify the chain and product conventions in Section 2.1 and use them in Conjecture 4.9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set, singleton sets and the full rectangle satisfy the interval-closed condition. It also allows distinct incomparable members.",
+      "clause": "interval-closed",
+      "conclusion": "Every member of the paper’s IC(P) can be chosen as a starting set for the orbit occurring in the Lean conclusion.",
+      "definitions": "Set.OrdConnected says that the closed order interval between any two members is contained in the set. Renaming the intermediate point yields the frozen prose definition.",
+      "dependencies": "The target uses Mathlib’s Set.OrdConnected predicate on the coordinatewise product order and repeats the same predicate when testing a toggle.",
+      "hypotheses": "The hypothesis I.OrdConnected is imposed on the starting set. The toggle definition maintains that condition at each subsequent step.",
+      "nonvacuity": "In any allowed rectangle the empty and full sets provide starting sets. Each contributes a starting state to its reachable orbit at iterate zero.",
+      "quantifiers": "For each rectangle and legal enumeration the target ranges over every subset satisfying the interval condition for every pair of endpoints and every point between them.",
+      "scope_and_credit": "The paper’s Definition 2.1 gives the interval condition. Its Corollary 2.11 explicitly treats the orbit containing the empty set and the full poset.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Insertion into the empty set and removal from a singleton are permitted. A move that would create a missing point between two members leaves the state fixed.",
+      "clause": "point-toggle",
+      "conclusion": "The output matches the paper’s point toggle in both the permitted and blocked cases, and remains an interval-closed set for any legal input state.",
+      "definitions": "Symmetric difference with the singleton inserts the point when absent and removes it when present. It leaves the membership of every other point fixed.",
+      "dependencies": "The Lean definition uses Mathlib singleton symmetric difference and Set.OrdConnected. It implements Definition 2.6 directly.",
+      "hypotheses": "The two branches test whether the changed state is interval-closed and keep the current state whenever that test fails.",
+      "nonvacuity": "Every point has a defined toggle on every legal state. A successful toggle can be undone by the same toggle because the original state passes the interval test.",
+      "quantifiers": "The toggle rule applies at every point of the rectangle and at every interval-closed intermediate state of the trace.",
+      "scope_and_credit": "Definition 2.6 in the paper gives the insertion, removal and blocked cases. The frozen target uses these interval-closed-set toggles throughout its trace.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Size-one chains and comparable or incomparable point pairs are covered by the same definition. The capacity N is determined by the equivalence.",
+      "clause": "reverse-extension",
+      "conclusion": "The value of trace at step N applies the prescribed point toggles once and gives one full application of the rowmotion permutation.",
+      "definitions": "The inverse equivalence gives the index of each point. The displayed inequality places the greater point at the earlier index, and the first N steps of trace use those indices in increasing order.",
+      "dependencies": "The target uses Fin, Equiv and the recursive trace. Definition 2.9 gives the reverse order, and Lemma 2.8 gives the commutation for incomparable points used for well-definedness.",
+      "hypotheses": "The equivalence supplies completeness and uniqueness of each position. The reverse condition restricts strictly comparable points and leaves incomparable pairs unordered.",
+      "nonvacuity": "A finite partial order admits a linear extension. For the rectangle one can also use descending lexicographic order to exhibit a valid reverse enumeration explicitly.",
+      "quantifiers": "The conclusion applies to every complete enumeration satisfying the reverse condition for every strict comparable pair of points.",
+      "scope_and_credit": "The larger-first order and freedom to choose any reverse extension come from the paper’s Definition 2.9 and its explanation immediately afterward.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial state is included at exponent zero. A fixed point contributes one state, and revisiting a state on later laps adds no extra summand.",
+      "clause": "orbit",
+      "conclusion": "The reachable states form the paper’s complete finite orbit. Set membership in a Finset gives one contribution per state in the target sum.",
+      "definitions": "The iterated function applies trace to its new input and runs it for N steps on every iterate. Filtering the finite set of all subsets yields the distinct reachable states.",
+      "dependencies": "The Lean representation uses Mathlib’s function iteration and Finset.filter. The paragraph after Definition 2.9 describes the same finite permutation orbits.",
+      "hypotheses": "The legal starting state and the closure of each toggle keep the orbit inside IC(P). Each toggle is an involution on IC(P), so their composition is a permutation there.",
+      "nonvacuity": "The orbit contains its starting state by the identity iterate and is finite because its states are subsets of a finite rectangle.",
+      "quantifiers": "For each legal starting state I, a state S belongs to the orbit exactly when some nonnegative iterate of the completed step sends I to S.",
+      "scope_and_credit": "The orbit definition is the one following the paper’s Definition 2.9, applied to the rectangles of Conjecture 4.9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty state has zero of each kind. In a singleton the same member is both maximal and minimal and the two contributions cancel.",
+      "clause": "statistic",
+      "conclusion": "Lean computes the number of maximal elements minus the number of minimal elements, with the sign preserved for states that have more minimal elements.",
+      "definitions": "Filtering points by Maximal and Minimal with the membership predicate gives exactly the induced-order extremal subsets. Their cardinalities are cast to the integers before subtraction.",
+      "dependencies": "The definition uses Mathlib’s Maximal and Minimal on a membership predicate, Finset.card, and integer coercions for signed subtraction.",
+      "hypotheses": "Each eligible extremal point belongs to the state. Maximality excludes a strictly greater member, and minimality excludes a strictly smaller member.",
+      "nonvacuity": "The extrema filters are finite for every state of every rectangle. The resulting integer statistic is also defined when both filters are empty.",
+      "quantifiers": "The statistic is evaluated on each state of each orbit. The extrema predicates compare elements within the particular state supplied to the statistic.",
+      "scope_and_credit": "Definition 2.3 names the two extremal sets. Theorem 4.7 and Conjecture 4.9 use the stated order of subtraction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same average-to-sum equivalence applies to singleton orbits, thin rectangles and the orbit containing the empty interval-closed set.",
+      "clause": "zero-mesic",
+      "conclusion": "The equality to zero expresses the positive proposition asked about by Conjecture 4.9. The proof candidate asserts this proposition as wishpool_solution.",
+      "definitions": "The paper’s Definition 2.24 defines zero-mesity by averaging over the orbit. Lean uses the finite integer sum of the signed statistic over exactly those states.",
+      "dependencies": "The equivalence uses finite sums and the positivity of orbit size. The frozen target uses its own Mathlib-based definitions, while Solution.lean cites a separate fixed TrureTuring theorem.",
+      "hypotheses": "The orbit is finite and includes the initial state, so its cardinality is positive. Multiplication by that cardinality gives the equivalence between average zero and sum zero.",
+      "nonvacuity": "Every allowed rectangle has a legal enumeration and a legal initial state, and every such orbit has at least one state to sum over.",
+      "quantifiers": "The main target requires the equality for every positive rectangle, every legal reverse extension and every interval-closed starting set, hence for every orbit.",
+      "scope_and_credit": "Conjecture 4.9 on page 28 asks for the full result. The original Theorem 4.7 proves the two-row case, and the fixed TrureTuring declaration covers all positive two-chain products.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a67e35706498da90471d2063e292bb82b3c7406d68ede8ddb6645ffb668cf786",
+  "repository": "lean4human/L4H-20261209-230538-320F-ElderLafreniereMaxMinusMin49",
+  "reviewer_operation": "site-review-lae4o3TL0FMSgqECjH44YXbBNzVXvXscbFAMjrfdyzw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English statement and definitions cover each mathematical obligation of Conjecture 4.9 and its cited preliminaries. The clauses account for the positive rectangle dimensions, interval closure of the starting set, conditional point toggle, complete reverse linear extension, distinct full orbit states, signed extrema count and integer zero sum. The finite orbit contains its starting state, so zero average and zero sum are equivalent. The two-row theorem and finite tests are contextual evidence. The remarks on higher products and the separate signed-cardinality conjecture have distinct scopes.",
+  "source_digest": "8d77108f9dbf7a354607fd31c012ab200dcf587af3fea0dcb0fcc9e7d09e1131",
+  "target_id": "proposition"
+}

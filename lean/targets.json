@@ -24,6 +24,30 @@
           "value": "该猜想要求在任意有限双链矩形的区间闭集的每一个行运动轨道内，极大元数与极小元数之差的总和均为零，将定理 4.7 中 $[2]\\times[n]$ 的同均性推广到任意正整数维数。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes chains of length one and the empty and full interval-closed subsets. The zeroth iterate is included and fixed points contribute exactly one state.",
+        "correspondence": {
+          "conclusion": "For each such initial subset the integer excess of maximal over minimal elements sums to zero over the set of distinct rowmotion states reached by full iterates.",
+          "correspondence": "Successor indexing identifies Fin m × Fin n with the paper’s rectangle. The completed trace is its rowmotion, the reachable finset is the orbit, and multiplication by the positive orbit size identifies the paper’s zero average with the target’s integer zero sum.",
+          "definitions": "Sections 2.1 and 2.2 and Definitions 2.3, 2.6, 2.9 and 2.24 provide the componentwise order, interval-closed subsets, induced-order extrema, conditional point toggles, reverse-extension rowmotion and finite orbit averages.",
+          "hypotheses": "The dimensions m and n are independently positive. The finite equivalence lists every point in a legal reverse extension, and the initial subset satisfies the order-interval condition.",
+          "reviewer": "site-review-lae4o3TL0FMSgqECjH44YXbBNzVXvXscbFAMjrfdyzw",
+          "scope": "Conjecture 4.9 concerns all positive two-chain products. Theorem 4.7 proves the two-row case, the numerical tests cover m+n ≤ 12, and Remark 4.10 addresses the broader all-products question with counterexamples.",
+          "source_statement": "Elder, Lafrenière, McNicholas, Striker and Welch, arXiv:2307.08520v2, Section 4.2, Conjecture 4.9, page 28, asks for zero-mesity of the maximal-minus-minimal element count under rowmotion on interval-closed sets of every two-chain product."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the rowmotion trace, orbit and statistic explicitly. The separate proof candidate cites the registered TrureTuring result at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "domains": "The poset is a product of two finite chains in the coordinatewise order. Rowmotion acts on all order-convex subsets, and the statistic is integer-valued.",
+        "evidence": {
+          "audit_sha256": "3836d91df89929f17d28094fc28455b207d84d5d06f070d916b0435572058032",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a67e35706498da90471d2063e292bb82b3c7406d68ede8ddb6645ffb668cf786"
+        },
+        "nonvacuity": "Descending lexicographic order gives a legal enumeration for every positive rectangle. Each rectangle has an interval-closed empty set and each orbit contains its starting state.",
+        "preparer": "site-publication-df312f42385223bbd446025a6cbd2525e56fac86",
+        "reviewer": "site-review-lae4o3TL0FMSgqECjH44YXbBNzVXvXscbFAMjrfdyzw",
+        "source_sha256": "8d77108f9dbf7a354607fd31c012ab200dcf587af3fea0dcb0fcc9e7d09e1131",
+        "target_digest": "7d31ee20cbe5f5a25fd67be60798e54f993961f9cac8fb9b4ed510da997f25da"
+      },
       "source": {
         "authors": [
           "Jennifer Elder",
@@ -38,7 +62,7 @@
         "revision": "df312f42385223bbd446025a6cbd2525e56fac86",
         "sha256": "8d77108f9dbf7a354607fd31c012ab200dcf587af3fea0dcb0fcc9e7d09e1131"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7d31ee20cbe5f5a25fd67be60798e54f993961f9cac8fb9b4ed510da997f25da"
     }
   }
