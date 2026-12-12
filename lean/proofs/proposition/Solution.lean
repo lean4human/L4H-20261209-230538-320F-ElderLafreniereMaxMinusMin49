@@ -3,12 +3,18 @@ import Target
 import D5.S3.Combinatorics.Geometry.RectangleRowmotionHomomesy
 
 open D5.S3.Combinatorics.Geometry
+open scoped symmDiff
 
 theorem wishpool_solution : wishpool_target_prop := by
   intro m n N hm hn e he I hI
   have reverseExtension : RowmotionEndpointTransport.ReverseExtension e := by
     simpa only [ElderLafreniere49.ReverseExtension, RowmotionEndpointTransport.ReverseExtension]
       using he
+  have toggle_eq (x : ElderLafreniere49.Point m n) (S : Set (ElderLafreniere49.Point m n)) :
+      ElderLafreniere49.toggle x S = RowmotionEndpointTransport.toggle x S := by
+    unfold ElderLafreniere49.toggle RowmotionEndpointTransport.toggle
+    by_cases hS : (S ∆ {x}).OrdConnected <;>
+      simp (disch := assumption) only [if_pos, if_neg]
   have trace_eq (S : Set (ElderLafreniere49.Point m n)) (k : ℕ) :
       ElderLafreniere49.trace e S k = RowmotionEndpointTransport.trace e S k := by
     induction k with
@@ -16,9 +22,9 @@ theorem wishpool_solution : wishpool_target_prop := by
         simp only [ElderLafreniere49.trace, RowmotionEndpointTransport.trace]
     | succ k ih =>
         by_cases hk : k < N
-        · simp only [ElderLafreniere49.trace, RowmotionEndpointTransport.trace, dif_pos hk, ih,
-            ElderLafreniere49.toggle, RowmotionEndpointTransport.toggle]
-        · simp only [ElderLafreniere49.trace, RowmotionEndpointTransport.trace, dif_neg hk, ih]
+        · simpa only [ElderLafreniere49.trace, RowmotionEndpointTransport.trace, dif_pos hk, ih]
+            using toggle_eq (e ⟨k, hk⟩) (RowmotionEndpointTransport.trace e S k)
+        · simpa only [ElderLafreniere49.trace, RowmotionEndpointTransport.trace, dif_neg hk] using ih
   have step_eq :
       (fun S => ElderLafreniere49.trace e S N) = (fun S => RowmotionEndpointTransport.trace e S N) :=
     funext fun S => trace_eq S N
